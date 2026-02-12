@@ -1,35 +1,38 @@
 # Stroke Risk Prediction from Clinical Data
 
-Leakage-aware clinical ML workflow with calibrated probabilities and interpretable risk drivers.
+## Objective
+Estimate patient-level stroke risk under strong class imbalance and provide interpretable outputs.
 
-## Problem
-Predict patient-level stroke risk under severe class imbalance.
+## Method
+- Fold-wise preprocessing to avoid leakage.
+- Logistic-regression baseline with threshold tuning.
+- Explainability via feature importance methods.
 
-## Approach
-Fold-wise preprocessing, logistic regression baseline, calibrated probabilities, and explainability.
+## Repository Structure
+- `notebooks/` full workflow notebooks.
+- `src/` reusable code modules.
+- `results/` metrics and plots.
+- `assets/` README figures.
+- `models/` saved models (optional).
+- `data/` local dataset directory (not versioned).
 
-## Highlights
-- Fold-wise preprocessing to prevent leakage
-- 5-fold evaluation with ROC-AUC/PR-AUC/F1 and threshold tuning
-- Explainability via SHAP or permutation importance (CV-aligned)
+## Data Access
+Use the stroke clinical dataset in local `data/`.
 
-## Data
-Healthcare stroke dataset (`data/healthcare-dataset-stroke-data.csv`).
+## Run
+1. Put `healthcare-dataset-stroke-data.csv` under `data/`.
+2. Run `notebooks/stroke_risk_prediction.ipynb`.
+3. Export metrics and plots to `results/`.
 
-## Project Structure
-- notebooks/ - Main workflow notebooks
-- data/ - Datasets (as noted above)
-- models/ - Model checkpoints (optional)
-- results/ - Metrics, plots, and outputs
-- assets/ - Figures for README
+## Result Artifacts
+- ROC and PR curves
+- Threshold-vs-metric analysis
+- Feature-importance summary
 
-## How to Run
-- Open `notebooks/stroke_risk_prediction.ipynb`
-- Run all cells to reproduce metrics
-
-## Status
-Metrics reported in the CV are from prior runs; rerun the notebook to reproduce them.
-
-## Results Showcase
-- Recommended outputs in `results/`: ROC curve, PR curve, threshold-vs-metric plot, and feature-importance chart.
-- Add final figures to `assets/` and link them in this section after reruns.
+## Validated Baseline Run
+- `accuracy`: `0.7456`
+- `f1`: `0.2353`
+- `roc_auc`: `0.8437`
+- `pr_auc`: `0.2685`
+- metrics file: `results/metrics_stroke_baseline.json`
+- model file: `results/artifacts/stroke_logreg.joblib`
